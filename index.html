@@ -3417,5 +3417,19 @@
     els.forEach(function(el){ io.observe(el); });
   })();
   </script>
+<!-- UI-LAB button micro-interactions v1 -->
+<style>
+button,a[class*="btn"],a[class*="call"],a[class*="whats"],[role="button"]{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,filter .2s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
+button:hover,a[class*="btn"]:hover,[role="button"]:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12) inset}
+button:active,a[class*="btn"]:active,[role="button"]:active{transform:scale(.94);transition-duration:.07s}
+button::after,a[class*="btn"]::after,[role="button"]::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+button:hover::after,a[class*="btn"]:hover::after,[role="button"]:hover::after{transform:translateX(130%);transition:transform .55s ease}
+.uilab-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:uilab-rip .55s ease-out forwards;pointer-events:none}
+@keyframes uilab-rip{to{transform:scale(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){button,a,[role="button"]{transition:none!important;animation:none!important}button::after{display:none}}
+</style>
+<script>
+(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest('button,a,[role="button"]');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='uilab-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';t.appendChild(s);setTimeout(function(){s.remove()},600)}, {passive:true})})();
+</script>
 </body>
 </html>
