@@ -3431,5 +3431,21 @@ button:hover::after,a[class*="btn"]:hover::after,[role="button"]:hover::after{tr
 <script>
 (function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest('button,a,[role="button"]');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='uilab-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';t.appendChild(s);setTimeout(function(){s.remove()},600)}, {passive:true})})();
 </script>
+
+<!-- Fusion liquid + Google-style button animation v2 -->
+<style>
+button,a[class*="btn"],[role="button"]{background-blend-mode:screen}
+button:hover,a[class*="btn"]:hover{animation:fusionWobble .45s cubic-bezier(.34,1.8,.64,1)}
+@keyframes fusionWobble{0%{border-radius:14px}40%{border-radius:26px 12px 26px 12px}70%{border-radius:12px 26px 12px 26px}100%{border-radius:16px}}
+button:active{transform:scale(.92,.96)!important}
+.google-anim{position:relative}
+.google-anim::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);background-size:300% 100%;opacity:0;transition:opacity .3s;pointer-events:none}
+.google-anim:hover::before,.google-anim:active::before{opacity:.28;animation:googleSweep 1.2s linear infinite}
+@keyframes googleSweep{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){button:hover{animation:none}.google-anim::before{animation:none}}
+</style>
+<script>
+(function(){function tag(){document.querySelectorAll('button,a').forEach(function(el){if(/continue with google|google se|sign in with google/i.test(el.textContent||''))el.classList.add('google-anim')})}tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
