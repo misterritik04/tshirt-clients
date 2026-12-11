@@ -3417,35 +3417,6 @@
     els.forEach(function(el){ io.observe(el); });
   })();
   </script>
-<!-- UI-LAB button micro-interactions v1 -->
-<style>
-button,a[class*="btn"],a[class*="call"],a[class*="whats"],[role="button"]{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,filter .2s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
-button:hover,a[class*="btn"]:hover,[role="button"]:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12) inset}
-button:active,a[class*="btn"]:active,[role="button"]:active{transform:scale(.94);transition-duration:.07s}
-button::after,a[class*="btn"]::after,[role="button"]::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
-button:hover::after,a[class*="btn"]:hover::after,[role="button"]:hover::after{transform:translateX(130%);transition:transform .55s ease}
-.uilab-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:uilab-rip .55s ease-out forwards;pointer-events:none}
-@keyframes uilab-rip{to{transform:scale(4);opacity:0}}
-@media (prefers-reduced-motion:reduce){button,a,[role="button"]{transition:none!important;animation:none!important}button::after{display:none}}
-</style>
-<script>
-(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest('button,a,[role="button"]');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='uilab-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';t.appendChild(s);setTimeout(function(){s.remove()},600)}, {passive:true})})();
-</script>
 
-<!-- Fusion liquid + Google-style button animation v2 -->
-<style>
-button,a[class*="btn"],[role="button"]{background-blend-mode:screen}
-button:hover,a[class*="btn"]:hover{animation:fusionWobble .45s cubic-bezier(.34,1.8,.64,1)}
-@keyframes fusionWobble{0%{border-radius:14px}40%{border-radius:26px 12px 26px 12px}70%{border-radius:12px 26px 12px 26px}100%{border-radius:16px}}
-button:active{transform:scale(.92,.96)!important}
-.google-anim{position:relative}
-.google-anim::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);background-size:300% 100%;opacity:0;transition:opacity .3s;pointer-events:none}
-.google-anim:hover::before,.google-anim:active::before{opacity:.28;animation:googleSweep 1.2s linear infinite}
-@keyframes googleSweep{to{background-position:300% 0}}
-@media (prefers-reduced-motion:reduce){button:hover{animation:none}.google-anim::before{animation:none}}
-</style>
-<script>
-(function(){function tag(){document.querySelectorAll('button,a').forEach(function(el){if(/continue with google|google se|sign in with google/i.test(el.textContent||''))el.classList.add('google-anim')})}tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true})})();
-</script>
 </body>
 </html>
